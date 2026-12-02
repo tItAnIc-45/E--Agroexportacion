@@ -1,0 +1,67 @@
+/* Sistema de diseño. Cambia estos valores para adaptar la marca. Ver DESIGN.md. */
+:root {
+  /* Color: 60 % blanco, 30 % superficies, 10 % acento */
+  --blanco: #ffffff;
+  --superficie: #f3f5f2;
+  --borde: #dbe2dc;
+  --borde-campo: #73877b;
+  --tinta: #13231b;
+  --tinta-suave: #4a5d52;
+  --oscuro: #0d2a1f;
+  --oscuro-2: #081c14;
+  --texto-inverso: #d3e0d8;
+  --linea-inversa: rgb(255 255 255 / 0.18);
+  --acento: #17704a;
+  --acento-oscuro: #0f5537;
+  --acento-suave: #e2efe7;
+  --acento-claro: #8ed8af;
+  --error: #a3161f;
+  --toque: rgb(23 112 74 / 0.2);
+
+  /* Velos sobre las fotos: mantienen legible el texto blanco */
+  --velo-portada: linear-gradient(to right, rgb(6 22 15 / 0.82) 0%, rgb(6 22 15 / 0.72) 55%, rgb(6 22 15 / 0.35) 100%);
+  --velo-portada-angosta: rgb(6 22 15 / 0.76);
+  --velo-seccion: rgb(6 22 15 / 0.82);
+  --velo-pie: rgb(6 22 15 / 0.88);
+
+  /* Letra: tres pesos, ninguno mayor a 600 */
+  --titulo: 'Archivo Variable', 'Helvetica Neue', sans-serif;
+  --cuerpo: 'Source Sans 3 Variable', system-ui, sans-serif;
+  --peso-normal: 400;
+  --peso-medio: 500;
+  --peso-fuerte: 600;
+
+  --t-meta: 0.75rem;
+  --t-menor: 0.875rem;
+  --t-cuerpo: 1rem;
+  --t-guia: 1.1875rem;
+  --t-h3: 1.25rem;
+  --t-h2: clamp(1.75rem, 3.2vw, 2.5rem);
+  --t-h1: clamp(2.25rem, 4.8vw, 3.75rem);
+  --t-cifra: clamp(2rem, 3.6vw, 2.75rem);
+
+  /* Espacio: múltiplos de 4 */
+  --e-1: 4px;
+  --e-2: 8px;
+  --e-3: 12px;
+  --e-4: 16px;
+  --e-6: 24px;
+  --e-8: 32px;
+  --e-12: 48px;
+  --e-16: 64px;
+  --e-seccion: clamp(56px, 7.5vw, 96px);
+
+  /* Forma */
+  --toque-min: 44px;
+  --control: 48px;
+  --r-control: 4px;
+  --r-caja: 6px;
+  --sombra: 0 8px 24px rgb(8 28 20 / 0.07);
+  --ancho-max: 1200px;
+
+  /* Movimiento */
+  --d-rapido: 160ms;
+  --d-medio: 320ms;
+  --d-lento: 1200ms;
+  --curva: cubic-bezier(0.22, 1, 0.36, 1);
+}

@@ -1,0 +1,21 @@
+// Fotos de Unsplash (https://unsplash.com/license). Para usar una foto propia,
+// cópiala a public/img y cambia "src" por la ruta, por ejemplo 'img/campo.jpg'.
+export const fotos = {
+  campo: { src: 'photo-1560493676-04071c5f467b', autor: 'Dan Meyers', es: 'Surcos de cultivo al atardecer', en: 'Crop rows at sunset' },
+  vinedo: { src: 'photo-1563514227147-6d2ff665a6a0', autor: 'Dan Meyers', es: 'Hileras de cultivo bajo un cielo despejado', en: 'Crop rows under a clear sky' },
+  cosecha: { src: 'photo-1761839259494-71caddcdd6b3', autor: "Land O'Lakes, Inc.", es: 'Persona cosechando fruta de un árbol', en: 'Person picking fruit from a tree' },
+  cuadrilla: { src: 'photo-1761634373241-5abcfcaa0c39', autor: 'alexandr Kornienko', es: 'Cuadrilla sembrando en el campo', en: 'Field crew planting' },
+  tierra: { src: 'photo-1492496913980-501348b61469', autor: 'Gabriel Jimenez', es: 'Manos sosteniendo tierra', en: 'Hands holding soil' },
+  vivero: { src: 'photo-1761839257946-4616bcfafec7', autor: "Land O'Lakes, Inc.", es: 'Persona revisando plantas en un invernadero', en: 'Person checking plants in a greenhouse' },
+  palta: { src: 'photo-1632606325750-5749c9ff78e2', autor: 'Lucas Rosin', es: 'Palta en la rama', en: 'Avocado on the branch' },
+  paltaCorte: { src: 'photo-1597756900679-3aa58197371f', autor: 'Bethany Randall', es: 'Palta partida en las manos', en: 'Halved avocado held in hands' },
+  arandano: { src: 'photo-1624057855662-4a182579af3b', autor: 'Jason Mitrione', es: 'Arándanos maduros en la planta', en: 'Ripe blueberries on the bush' },
+  uva: { src: 'photo-1767416901111-0296234e0f77', autor: 'You Le', es: 'Racimo de uva roja en la parra', en: 'Red grapes on the vine' },
+  mango: { src: 'photo-1601493700631-2b16ec4b4716', autor: 'Jacqueline Brandwayn', es: 'Mangos maduros apilados', en: 'Pile of ripe mangoes' },
+  mangoRama: { src: 'photo-1732472581875-89ff83f18439', autor: 'Allec Gomes', es: 'Mango colgando de la rama', en: 'Mango hanging from the branch' },
+  mangoPlato: { src: 'photo-1635716279493-d1e30afc25a0', autor: 'Desirae Hayes-Vitor', es: 'Mango cortado en cubos en un plato', en: 'Diced mango on a plate' },
+  mandarina: { src: 'photo-1743071877775-87d87793c8b4', autor: 'Jacqueline Brandwayn', es: 'Mandarinas recién cosechadas', en: 'Freshly picked mandarins' },
+  esparrago: { src: 'photo-1629875235163-2e52306e4018', autor: 'Art Rachen', es: 'Atado de espárragos verdes', en: 'Bunch of green asparagus' },
+  granada: { src: 'photo-1541344999736-83eca272f6fc', autor: 'Jonas Renner', es: 'Granadas abiertas y enteras', en: 'Whole and open pomegranates' },
+  cacao: { src: 'photo-1743252878695-367d69dc87a8', autor: 'Aleksandar Popovski', es: 'Mazorcas de cacao en el árbol', en: 'Cacao pods on the tree' },
+};
