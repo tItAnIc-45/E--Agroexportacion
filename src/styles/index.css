@@ -324,3 +324,119 @@ textarea { resize: vertical; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* =========================================================
+   MEJORA VISUAL Y ANIMACIONES PREMIUM (NIVEL COMERCIAL)
+   ========================================================= */
+
+/* Transición suave al cambiar de página */
+.pagina-vista {
+  animation: entrarPagina 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes entrarPagina {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Cabecera ejecutiva con sombra sutil */
+.cabecera {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+.cabecera nav a {
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.cabecera nav a[aria-current='page'] {
+  border-bottom-color: var(--acento);
+  color: var(--acento);
+  font-weight: var(--peso-fuerte);
+}
+
+/* Entrada elegante en la portada */
+.hero__texto h1 {
+  animation: entrarPagina 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+.hero__texto p {
+  animation: entrarPagina 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+.hero__texto .acciones {
+  animation: entrarPagina 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+
+/* Transiciones fluidas en botones, tarjetas y fotos */
+.boton,
+.whatsapp,
+.noticias article,
+.recetas article,
+.servicios article,
+.certificaciones li,
+.pasos li {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.noticias article > div {
+  overflow: hidden;
+}
+
+.noticias .foto,
+.servicios__foto .foto,
+.recetas .foto {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Efectos al pasar el mouse (solo escritorio) */
+@media (hover: hover) {
+  .boton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  }
+
+  .productos li:hover,
+  .noticias article:hover,
+  .recetas article:hover,
+  .servicios article:hover {
+    transform: translateY(-4px);
+    border-color: var(--acento);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+  }
+
+  .noticias article:hover .foto,
+  .servicios article:hover .foto,
+  .recetas article:hover .foto {
+    transform: scale(1.04);
+  }
+
+  .certificaciones li:hover {
+    background: var(--superficie);
+    transform: translateY(-2px);
+  }
+
+  .whatsapp:hover {
+    transform: scale(1.08);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* Respetar accesibilidad si el usuario desactiva animaciones */
+@media (prefers-reduced-motion: reduce) {
+  .pagina-vista,
+  .hero__texto h1,
+  .hero__texto p,
+  .hero__texto .acciones {
+    animation: none !important;
+  }
+}
+.seccion,
+.contacto {
+  scroll-margin-top: 105px;
+}
