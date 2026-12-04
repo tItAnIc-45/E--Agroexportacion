@@ -18,6 +18,36 @@ import Contact from './components/Contact.jsx';
 import Footer from './components/Footer.jsx';
 import Whatsapp from './components/Whatsapp.jsx';
 
+const RUTAS = {
+  inicio: 'inicio',
+  cifras: 'inicio',
+  noticias: 'inicio',
+  news: 'inicio',
+  nosotros: 'nosotros',
+  about: 'nosotros',
+  mercados: 'nosotros',
+  markets: 'nosotros',
+  productos: 'productos',
+  products: 'productos',
+  calendario: 'productos',
+  calendar: 'productos',
+  proceso: 'servicios',
+  process: 'servicios',
+  servicios: 'servicios',
+  services: 'servicios',
+  sostenibilidad: 'sostenibilidad',
+  sustainability: 'sostenibilidad',
+  certificaciones: 'sostenibilidad',
+  certifications: 'sostenibilidad',
+  contacto: 'contacto',
+  contact: 'contacto',
+};
+
+function paginaDesdeHash() {
+  const hash = window.location.hash.replace('#', '').toLowerCase();
+  return RUTAS[hash] || 'inicio';
+}
+
 function idiomaInicial() {
   try {
     const guardado = localStorage.getItem('idioma');
@@ -28,6 +58,7 @@ function idiomaInicial() {
 
 export default function App() {
   const [idioma, setIdioma] = useState(idiomaInicial);
+  const [pagina, setPagina] = useState(paginaDesdeHash);
   const [ficha, setFicha] = useState(null);
   const [producto, setProducto] = useState('');
   const t = textos[idioma];
@@ -38,33 +69,75 @@ export default function App() {
     try { localStorage.setItem('idioma', idioma); } catch { /* sin guardado */ }
   }, [idioma]);
 
+  useEffect(() => {
+    const alCambiarHash = () => {
+      const hash = window.location.hash.replace('#', '').toLowerCase();
+      if (hash === 'contenido') return;
+      setPagina(RUTAS[hash] || 'inicio');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    window.addEventListener('hashchange', alCambiarHash);
+    return () => window.removeEventListener('hashchange', alCambiarHash);
+  }, []);
+
+  const irA = (nuevaPagina) => {
+    setPagina(nuevaPagina);
+    if (window.location.hash !== `#${nuevaPagina}`) {
+      window.location.hash = nuevaPagina;
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const cotizar = (id) => {
     setFicha(null);
     setProducto(id);
-    // espera a que el diálogo se cierre antes de mover el foco
+    irA('contacto');
     setTimeout(() => {
-      document.getElementById('contacto').scrollIntoView();
-      document.getElementById('campo-nombre').focus({ preventScroll: true });
-    }, 0);
+      document.getElementById('campo-nombre')?.focus({ preventScroll: true });
+    }, 80);
   };
 
   return (
     <>
       <a className="saltar" href="#contenido">{t.saltar}</a>
-      <Header t={t} idioma={idioma} setIdioma={setIdioma} />
+      <Header t={t} idioma={idioma} setIdioma={setIdioma} pagina={pagina} irA={irA} />
       <main id="contenido">
-        <Hero t={t} idioma={idioma} abrirFicha={setFicha} />
-        <Figures t={t} idioma={idioma} />
-        <About t={t} idioma={idioma} />
-        <Products t={t} idioma={idioma} abrirFicha={setFicha} />
-        <Calendar t={t} idioma={idioma} abrirFicha={setFicha} />
-        <Process t={t} idioma={idioma} />
-        <Markets t={t} />
-        <Services t={t} idioma={idioma} cotizar={cotizar} />
-        <Sustainability t={t} idioma={idioma} />
-        <Certifications t={t} />
-        <News t={t} idioma={idioma} />
-        <Contact t={t} idioma={idioma} producto={producto} setProducto={setProducto} />
+        <div key={pagina} className="pagina-vista">
+          {pagina === 'inicio' && (
+            <>
+              <Hero t={t} idioma={idioma} abrirFicha={setFicha} />
+              <Figures t={t} idioma={idioma} />
+              <News t={t} idioma={idioma} />
+            </>
+          )}
+          {pagina === 'nosotros' && (
+            <>
+              <About t={t} idioma={idioma} />
+              <Markets t={t} />
+            </>
+          )}
+          {pagina === 'productos' && (
+            <>
+              <Products t={t} idioma={idioma} abrirFicha={setFicha} />
+              <Calendar t={t} idioma={idioma} abrirFicha={setFicha} />
+            </>
+          )}
+          {pagina === 'servicios' && (
+            <>
+              <Process t={t} idioma={idioma} />
+              <Services t={t} idioma={idioma} cotizar={cotizar} />
+            </>
+          )}
+          {pagina === 'sostenibilidad' && (
+            <>
+              <Sustainability t={t} idioma={idioma} />
+              <Certifications t={t} />
+            </>
+          )}
+          {pagina === 'contacto' && (
+            <Contact t={t} idioma={idioma} producto={producto} setProducto={setProducto} />
+          )}
+        </div>
       </main>
       <Footer t={t} idioma={idioma} />
       <Whatsapp t={t} />
