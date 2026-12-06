@@ -12,9 +12,12 @@ export default function Calendar({ t, idioma, abrirFicha }) {
   // En pantallas angostas, deja visible el mes elegido al cargar
   useEffect(() => {
     const el = caja.current;
+    if (!el) return;
     const columna = el.querySelector('thead [aria-pressed="true"]');
     const fija = el.querySelector('thead th');
-    el.scrollLeft = columna.parentElement.offsetLeft - fija.offsetWidth - 8;
+    if (columna && fija && window.matchMedia('(max-width: 900px)').matches) {
+      el.scrollLeft = columna.parentElement.offsetLeft - fija.offsetWidth - 8;
+    }
   }, []);
 
   return (
