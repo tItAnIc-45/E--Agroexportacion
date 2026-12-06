@@ -7,6 +7,7 @@ export default function Calendar({ t, idioma, abrirFicha }) {
   const [mes, setMes] = useState(() => new Date().getMonth() + 1);
   const caja = useRef(null);
   const c = t.calendario;
+  const nombreMes = c.meses[mes - 1];
   const enCampania = delCalendario.filter((p) => p.meses.includes(mes));
 
   // En pantallas angostas, deja visible el mes elegido al cargar
@@ -66,8 +67,32 @@ export default function Calendar({ t, idioma, abrirFicha }) {
         </div>
 
         <p className="calendario__resumen" aria-live="polite">
-          <strong>{c.enMes(c.meses[mes - 1])}</strong> {enCampania.map((p) => p[idioma].nombre).join(', ')}.
+         <strong>{c.enMes(nombreMes)}</strong> {enCampania.length
+            ? enCampania.map((p) => p[idioma].nombre).join(', ')
+            : c.sinProductos}.
         </p>
+
+        <div className="temporadas-disponibles" aria-live="polite">
+          <h3>{c.disponiblesTitulo} · {nombreMes}</h3>
+          {enCampania.length > 0 ? (
+            <ul className="temporadas-disponibles__lista">
+              {enCampania.map((p) => (
+                <li key={p.id}>
+                  <button type="button" onClick={() => abrirFicha(p)} aria-label={`${c.verFicha}: ${p[idioma].nombre}`}>
+                    <span className="temporadas-disponibles__foto">
+                      <Foto nombre={p.foto} idioma={idioma} decorativa tamanos="88px" />
+                    </span>
+                    <span className="temporadas-disponibles__nombre">{p[idioma].nombre}</span>
+                    <span className="temporadas-disponibles__accion">{c.verFicha} <span aria-hidden="true">→</span></span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="temporadas-disponibles__vacio">{c.sinProductos}</p>
+          )}
+        </div>
+
         <ul className="leyenda">
           <li><span className="leyenda__campana" aria-hidden="true" />{c.leyenda[0]}</li>
           <li><span className="leyenda__mes" aria-hidden="true" />{c.leyenda[1]}</li>
