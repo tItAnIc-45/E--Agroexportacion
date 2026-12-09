@@ -200,11 +200,24 @@ dl, dd { margin: 0; }
 /* Noticias y recetas */
 #noticias { background: var(--superficie); }
 .noticias { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--e-6); margin-top: var(--e-8); }
-.noticias article { overflow: hidden; padding-bottom: var(--e-2); border: 1px solid var(--borde); border-radius: var(--r-caja); background: var(--blanco); }
-.noticias article > div { aspect-ratio: 16 / 10; margin-bottom: var(--e-4); }
-.noticias time, .noticias h3, .noticias article > p { display: block; margin-inline: var(--e-4); }
+ .noticias article { overflow: hidden; border: 1px solid var(--borde); border-radius: var(--r-caja); background: var(--blanco); }
+.noticias article details { height: 100%; }
+.noticias article summary { position: relative; display: block; min-height: var(--toque-min); padding-bottom: var(--e-4); cursor: pointer; list-style: none; }
+.noticias article summary::-webkit-details-marker { display: none; }
+.noticias article summary:focus-visible { outline: 3px solid var(--acento); outline-offset: -3px; border-radius: var(--r-caja); }
+.noticias .noticia-tarjeta__imagen { aspect-ratio: 16 / 10; margin-bottom: var(--e-4); overflow: hidden; }
+.noticias time, .noticias h3 { display: block; margin-inline: var(--e-4); }
 .noticias time { margin-bottom: var(--e-1); font-size: var(--t-menor); color: var(--tinta-suave); }
-.noticias article > p { color: var(--tinta-suave); }
+.noticias h3 { margin-bottom: var(--e-3); }
+.noticia-tarjeta__accion { display: flex; align-items: center; justify-content: space-between; gap: var(--e-2); margin-inline: var(--e-4); color: var(--acento); font-size: var(--t-menor); font-weight: var(--peso-fuerte); }
+.noticia-tarjeta__icono { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid currentColor; border-radius: 50%; font-size: 1.2rem; transition: transform .25s ease; }
+.noticia-tarjeta__cerrar { display: none; }
+.noticia-tarjeta details[open] .noticia-tarjeta__abrir { display: none; }
+.noticia-tarjeta details[open] .noticia-tarjeta__cerrar { display: inline; }
+.noticia-tarjeta details[open] .noticia-tarjeta__icono { transform: rotate(45deg); }
+.noticia-tarjeta__contenido { padding: 0 var(--e-4) var(--e-4); animation: desplegarNoticia .25s ease both; }
+.noticia-tarjeta__contenido p { margin: 0; color: var(--tinta-suave); }
+@keyframes desplegarNoticia { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
 .recetas__titulo { margin-top: var(--e-16); }
 .recetas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-6); margin-top: var(--e-6); }
 .recetas article { display: grid; grid-template-columns: 160px 1fr; overflow: hidden; border: 1px solid var(--borde); border-radius: var(--r-caja); background: var(--blanco); }
@@ -439,4 +452,59 @@ textarea { resize: vertical; }
 .seccion,
 .contacto {
   scroll-margin-top: 105px;
+}
+
+/* Productos disponibles según el mes seleccionado */
+.temporadas-disponibles { margin-top: var(--e-8); }
+.temporadas-disponibles h3 { margin-bottom: var(--e-4); }
+.temporadas-disponibles__lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: var(--e-4);
+}
+.temporadas-disponibles__lista li {
+  min-width: 0;
+  border: 1px solid var(--borde);
+  border-radius: var(--r-caja);
+  overflow: hidden;
+  background: var(--blanco);
+}
+.temporadas-disponibles__lista button {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  width: 100%;
+  min-height: 76px;
+  padding: var(--e-2);
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+.temporadas-disponibles__lista button:hover {
+  background: var(--superficie);
+}
+.temporadas-disponibles__foto {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  border-radius: var(--r-control);
+}
+.temporadas-disponibles__nombre {
+  flex: 1;
+  font-weight: var(--peso-fuerte);
+}
+.temporadas-disponibles__accion {
+  color: var(--acento);
+  font-size: var(--t-menor);
+  white-space: nowrap;
+}
+.temporadas-disponibles__vacio {
+  padding: var(--e-4);
+  border: 1px dashed var(--borde);
+  border-radius: var(--r-control);
+  color: var(--tinta-suave);
+}
+@media (max-width: 640px) {
+  .temporadas-disponibles__lista { grid-template-columns: 1fr; }
 }

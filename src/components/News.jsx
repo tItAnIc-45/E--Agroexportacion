@@ -14,7 +14,7 @@ export default function News({ t, idioma }) {
         <div className="noticias">
           {n.lista.map(([dia, titulo, texto], i) => (
             <article key={dia}>
-              <div><Foto nombre={portadas[i % portadas.length]} idioma={idioma} decorativa tamanos="(max-width: 640px) 100vw, 400px" /></div>
+              <div className="noticia-tarjeta__imagen"><Foto nombre={portadas[i % portadas.length]} idioma={idioma} decorativa tamanos="(max-width: 640px) 100vw, 400px" /></div>
               <time dateTime={dia}>{fecha.format(new Date(dia))}</time>
               <h3>{titulo}</h3>
               <p>{texto}</p>
